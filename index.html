@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לוח גופנים</title>
+<meta name="description" content="הטקסט שלך בכל הגופנים שמותקנים במחשב, ולוח בחירה מוכן ללקוח">
+<meta name="theme-color" content="#121215">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzEyMTIxNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1NCIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSI+PHBhdGggZD0iTTE1MCAxNDAgMzYyIDM3MiIvPjxwYXRoIGQ9Ik0zNTIgMTQwdjUycTAgNDgtNTIgODgiLz48cGF0aCBkPSJNMTYwIDM3MnYtNTJxMC00OCA1Mi04OCIvPjwvZz48cGF0aCBkPSJNNDE0IDM0MnExNCA0MiA1NiA1Ni00MiAxNC01NiA1Ni0xNC00Mi01Ni01NiA0Mi0xNCA1Ni01NnoiIGZpbGw9IiNmNzkzMWUiIHN0cm9rZT0iIzEyMTIxNSIgc3Ryb2tlLXdpZHRoPSIxNiIgcGFpbnQtb3JkZXI9InN0cm9rZSIvPjwvc3ZnPg==">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#ececef;color:#1e1e1e;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:7px;padding:7px 13px;background:#dcdce1}
+button:hover{background:#cfcfd6}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #b35f00;outline-offset:1px}
+.main,.main:hover{background:#f7931e;font-weight:600;color:#1e1e1e}
+.link{background:none;text-decoration:underline;padding:4px}
+.link:hover{background:none;color:#8a4900}
+input[type=text],input[type=search],textarea,select{border:1px solid #a9a9b2;border-radius:7px;padding:7px 10px;background:#fff;color:#1e1e1e}
+/* start */
+#start{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;background:#121215;color:#f4f1ea;padding:24px;gap:16px}
+#start img{width:128px}
+.credit{font-size:12px;color:#a5a19a}
+#start .credit{position:fixed;bottom:12px;inset-inline-end:16px}
+.brand{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:700}
+#cmpv{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:14px;padding:16px;align-items:start}
+.cc{background:#fff;border-radius:10px;overflow:hidden}
+.cc .ih{padding:8px 12px;border-bottom:1px solid #dedee4;flex-wrap:wrap}
+.cc .ih b{margin-inline-end:auto}
+.cc .bd{padding:40px 60px;width:800px}
+.cc .bd div{white-space:pre-wrap;overflow-wrap:anywhere}
+.logo{display:grid;place-items:center;min-height:90px;border-radius:8px;border:1px solid #d3d3d9;padding:10px}
+.logo img{max-height:90px;max-width:100%}
+summary{cursor:pointer}
+.sg{border-bottom:1px solid #e6e6ea;padding:8px 12px}
+.sg .line input[type=text]{width:200px}
+.sg p{color:#55555c;font-size:14px}
+#start h1{font-size:38px;line-height:1.2;margin:8px 0 0}
+#start p{margin:0;max-width:480px;color:#c9c5be}
+#start .main{font-size:19px;padding:13px 30px}
+#start .link{color:#c9c5be}
+#start .err{color:#ffb4a8}
+/* app */
+#app{height:100%;display:grid;grid-template-columns:290px 1fr;grid-template-rows:auto 1fr auto}
+aside{grid-row:1/4;background:#121215;color:#f4f1ea;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:13px}
+.brand img{width:40px}
+aside textarea{width:100%;resize:vertical;min-height:92px}
+aside button{background:#2c2c31;color:#f4f1ea}
+aside button:hover{background:#3b3b42}
+.seg{display:flex;background:#2c2c31;border-radius:8px;padding:3px}
+.seg button{flex:1;padding:6px 8px;background:none;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#f7931e;color:#1e1e1e;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:4px 10px;font-size:14px}
+.sl{display:grid;grid-template-columns:1fr 30px 66px;gap:3px 6px;align-items:center}
+.sl input[type=range]{grid-column:1/4;width:100%;accent-color:#f7931e;margin:0}
+.sl input[type=number]{width:66px;background:#2c2c31;color:#fff;border:0;border-radius:6px;padding:4px;text-align:center}
+.rs,aside .rs{background:none;padding:5px;line-height:0;color:#f7931e;border-radius:6px}
+#stage .rs{color:#8a4900}
+.rs:disabled{opacity:.28}
+.hd{display:flex;align-items:center;justify-content:space-between}
+#parts{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.chips button:disabled{opacity:.35}
+#view.cols2{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+#view.cols2 .item{border-inline-end:1px solid #dedee4;min-width:0}
+#view.cols2 .none{grid-column:1/3}
+.pick{display:grid;grid-template-columns:18px 210px 1fr;gap:12px;align-items:center;padding:6px 12px;border-bottom:1px solid #e6e6ea;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 46px}
+.pick:has(:checked){background:#fff4e6}
+.pick bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick span{font-size:24px;line-height:1.35;white-space:nowrap;overflow:hidden}
+#dlg .scroll.pk{height:44vh;max-height:none}
+#pgbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+#pgbar label{display:flex;gap:7px;align-items:center}
+#pgbar input{accent-color:#b35f00}
+#pgbar button{background:#fff}
+.cols{display:flex;gap:16px}.cols label{display:flex;gap:7px;align-items:center}
+.cols input{width:34px;height:28px;padding:0;border:0;background:none}
+aside .foot{margin-top:auto;display:grid;gap:7px;border-top:1px solid #38383e;padding-top:13px}
+.top{background:#fff;border-bottom:1px solid #d3d3d9;padding:11px 18px;display:grid;gap:9px}
+.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.top .seg{background:#ececef}.top .seg button{min-width:0;padding:6px 11px}
+#q{width:185px}
+#count{color:#55555c}
+.fam button[aria-pressed=true]{background:#121215;color:#fff}
+#view{overflow:auto;min-height:0;position:relative}
+.item{background:#fff;border-bottom:1px solid #dedee4;padding:9px 18px 13px;content-visibility:auto;contain-intrinsic-size:auto 128px}
+.item.sel{background:#fff4e6}
+.ih{display:flex;align-items:center;gap:10px;min-height:30px}
+.ih label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+input[type=checkbox]{width:18px;height:18px;accent-color:#b35f00;margin:0;flex:none}
+.star{background:none;font-size:19px;line-height:1;padding:4px 7px;color:#77777f}
+.star[aria-pressed=true]{color:#b35f00}
+.ih select{padding:2px 6px;font-size:13px}
+.warn{background:#ffe8a6;color:#533f00;border-radius:5px;padding:1px 8px;font-size:13px}
+.sm{white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 16px;margin-top:5px;overflow:hidden}
+.none{padding:60px 20px;text-align:center;color:#55555c}
+/* page view */
+#pg{display:grid;grid-template-columns:240px 1fr;height:100%}
+#names{overflow:auto;background:#fff;border-inline-end:1px solid #d3d3d9;padding:6px}
+#names button{display:block;width:100%;text-align:start;background:none;padding:4px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;content-visibility:auto;contain-intrinsic-size:auto 30px}
+#names button:hover{background:#ececef}
+#names button[aria-pressed=true]{background:#f7931e;font-weight:600}
+#stage{overflow:auto;padding:18px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#paper{width:800px;flex:none;min-height:760px;padding:60px 0;box-shadow:0 6px 26px #0003;overflow:hidden;background-size:100% 100%}
+#blk{margin:auto;cursor:move;touch-action:none;user-select:none}
+#blk div{white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer;border-radius:3px}
+#blk div:hover{outline:1px dashed #b35f00;outline-offset:5px}
+#pf{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+#pf button{text-align:start;background:#fff;border:2px solid transparent;line-height:1.3}
+#pf button[aria-pressed=true]{border-color:#f7931e}
+#pf .on{background:#fff;font-weight:600}
+#pf small{display:block;color:#55555c}
+#tray{background:#fff;border-top:3px solid #f7931e;padding:11px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#tray b{margin-inline-end:auto}
+dialog{border:0;border-radius:14px;padding:24px;width:min(780px,94vw);max-height:92vh;overflow:auto;color:inherit}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 12px;font-size:22px}
+dialog p{margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.two label,.fl{display:grid;gap:4px;font-weight:600}
+.two input,.fl input,.fl textarea{width:100%}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:6px 8px;border-bottom:1px solid #e2e2e7}
+th{font-size:13px;color:#55555c;font-weight:600}
+td select{max-width:170px}
+.scroll{max-height:42vh;overflow:auto;border:1px solid #d3d3d9;border-radius:8px}
+.scroll th{position:sticky;top:0;background:#fff}
+.end{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.res{background:#fff4e6;border-radius:8px;padding:12px 16px;margin-top:12px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<section id="start"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzEyMTIxNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1NCIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSI+PHBhdGggZD0iTTE1MCAxNDAgMzYyIDM3MiIvPjxwYXRoIGQ9Ik0zNTIgMTQwdjUycTAgNDgtNTIgODgiLz48cGF0aCBkPSJNMTYwIDM3MnYtNTJxMC00OCA1Mi04OCIvPjwvZz48cGF0aCBkPSJNNDE0IDM0MnExNCA0MiA1NiA1Ni00MiAxNC01NiA1Ni0xNC00Mi01Ni01NiA0Mi0xNCA1Ni01NnoiIGZpbGw9IiNmNzkzMWUiIHN0cm9rZT0iIzEyMTIxNSIgc3Ryb2tlLXdpZHRoPSIxNiIgcGFpbnQtb3JkZXI9InN0cm9rZSIvPjwvc3ZnPg==" alt=""><h1>לוח גופנים</h1><p id="smsg">כל הגופנים שמותקנים במחשב הזה, על הטקסט שלך. הדפדפן יבקש אישור לקרוא אותם. הכול נשאר במחשב שלך.</p><button class="main" id="go">הצגת הגופנים שלי</button><button class="link" id="pick0">בחירת קובצי גופן במקום זאת</button><span class="credit">נבנה בקלוד ע״י מכון סוף פסוק</span></section>
+<div id="app" hidden>
+<aside>
+ <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzEyMTIxNSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1NCIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSI+PHBhdGggZD0iTTE1MCAxNDAgMzYyIDM3MiIvPjxwYXRoIGQ9Ik0zNTIgMTQwdjUycTAgNDgtNTIgODgiLz48cGF0aCBkPSJNMTYwIDM3MnYtNTJxMC00OCA1Mi04OCIvPjwvZz48cGF0aCBkPSJNNDE0IDM0MnExNCA0MiA1NiA1Ni00MiAxNC01NiA1Ni0xNC00Mi01Ni01NiA0Mi0xNCA1Ni01NnoiIGZpbGw9IiNmNzkzMWUiIHN0cm9rZT0iIzEyMTIxNSIgc3Ryb2tlLXdpZHRoPSIxNiIgcGFpbnQtb3JkZXI9InN0cm9rZSIvPjwvc3ZnPg==" alt="">לוח גופנים</div>
+ <div class="seg" id="lang"><button data-v="he">עברית</button><button data-v="en">אנגלית</button></div>
+ <div class="seg" id="parts"></div>
+ <div class="chips"><button id="ah">+ כותרת</button><button id="ab">+ פסקה</button><button id="up" title="הזזת החלק למעלה" aria-label="הזזת החלק למעלה">↑</button><button id="dn" title="הזזת החלק למטה" aria-label="הזזת החלק למטה">↓</button><button id="rm" title="מחיקת החלק">מחיקה</button><button id="un" hidden>החזרת החלק שנמחק</button></div>
+ <textarea id="txt" aria-label="הטקסט"></textarea>
+ <div class="chips" id="pre"><button data-v="sample">דוגמה</button><button data-v="abc">אלף־בית</button><button data-v="nik">ניקוד</button><button data-v="num">ספרות</button></div>
+ <div class="sl" id="sizeW"><label for="size">גודל</label><button class="rs" data-r="size" title="איפוס גודל לברירת המחדל" aria-label="איפוס גודל לברירת המחדל"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><input type="number" id="sizeN" aria-label="גודל" min="10" max="160" step="1"><input type="range" id="size" min="10" max="160" step="1"></div>
+ <div class="sl" id="lhW"><label for="lh">מרווח שורות</label><button class="rs" data-r="lh" title="איפוס מרווח שורות לברירת המחדל" aria-label="איפוס מרווח שורות לברירת המחדל"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><input type="number" id="lhN" aria-label="מרווח שורות" min="0.8" max="3" step="0.05"><input type="range" id="lh" min="0.8" max="3" step="0.05"></div>
+ <div class="sl" id="lsW"><label for="ls">מרווח אותיות</label><button class="rs" data-r="ls" title="איפוס מרווח אותיות לברירת המחדל" aria-label="איפוס מרווח אותיות לברירת המחדל"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><input type="number" id="lsN" aria-label="מרווח אותיות" min="-100" max="400" step="5"><input type="range" id="ls" min="-100" max="400" step="5"></div>
+ <div class="sl" id="gapW"><label for="gap">מרחק מהחלק הבא</label><button class="rs" data-r="gap" title="איפוס מרחק מהחלק הבא לברירת המחדל" aria-label="איפוס מרחק מהחלק הבא לברירת המחדל"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><input type="number" id="gapN" aria-label="מרחק מהחלק הבא" min="0" max="300" step="2"><input type="range" id="gap" min="0" max="300" step="2"></div>
+ <div class="hd"><span>יישור</span><button class="rs" data-r="al" title="איפוס היישור לברירת המחדל" aria-label="איפוס היישור לברירת המחדל"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+ <div class="seg" id="al"><button data-v="right">ימין</button><button data-v="center">מרכז</button><button data-v="left">שמאל</button><button data-v="justify">מיושר</button></div>
+ <div class="cols"><label><input type="color" id="fg">טקסט</label><label><input type="color" id="bg">רקע</label><button class="rs" data-r="col" title="איפוס הצבעים לברירת המחדל" aria-label="איפוס הצבעים לברירת המחדל"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
+ <div class="foot"><button id="inst" class="main" hidden>התקנה כתוכנה במחשב</button><button id="biz">הפרטים שלי ללוח</button><button id="dec">פענוח בחירת לקוח</button><button id="exp">גיבוי לקובץ</button><button id="imp">שחזור מגיבוי</button><button id="pick">הוספת קובצי גופן</button><span class="credit">נבנה בקלוד ע״י מכון סוף פסוק</span></div>
+</aside>
+<div class="top">
+ <div class="line"><div class="seg" id="vw"><button data-v="list">רשימה</button><button data-v="two">שני טורים</button><button data-v="page">על העמוד</button><button data-v="cmp">השוואה</button></div><input type="search" id="q" placeholder="חיפוש גופן, גם בעברית" aria-label="חיפוש גופן"><label class="line"><input type="checkbox" id="heb"><span id="hebT"></span></label><select id="marks" aria-label="סינון לפי ניקוד וטעמים"><option value="">כל הגופנים</option><option value="nik">עם ניקוד</option><option value="tam">עם ניקוד וטעמים</option></select><span id="count" role="status"></span><button id="help" style="margin-inline-start:auto">איך זה עובד?</button></div>
+ <div class="line fam" id="fam"></div>
+</div>
+<div id="view"></div>
+<div id="tray"><b id="tn"></b><button id="tall">סימון כל המוצגים</button><button id="tclr">ניקוי הסימון</button><button id="tfam">שמירה כמשפחה</button><button class="main" id="tbrd">הכנת לוח ללקוח</button></div>
+</div>
+<dialog id="dlg"></dialog>
+<input type="file" id="ff" multiple accept=".ttf,.otf,.ttc" hidden><input type="file" id="fi" accept=".json" hidden><input type="file" id="ffam" accept=".json" hidden><input type="file" id="fbg" accept="image/*" hidden><input type="file" id="flogo" accept="image/*" hidden>
+<script>
+const TPL="<!DOCTYPE html>\n<html lang=\"he\" dir=\"rtl\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>בחירת גופן</title>\n<style>\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nbody{margin:0;background:#ececef;color:#1e1e1e;font:16px/1.5 \"Segoe UI\",Arial,sans-serif;padding-bottom:110px}\nbutton{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 16px;background:#dcdce1;color:#1e1e1e}\nbutton:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #b35f00;outline-offset:2px}\n.main{background:#f7931e;font-weight:600}\nheader{background:#121215;color:#f4f1ea}\n.hin{max-width:920px;margin:auto;padding:26px 20px;display:flex;gap:26px;align-items:center}\n.hin img{width:118px;flex:none}\nh1{font-size:28px;line-height:1.25;margin:0 0 6px}\nheader p{margin:0;color:#c9c5be}\nheader a{color:#f7931e;white-space:nowrap}\nheader.light{background:#fff;color:#1e1e1e;border-bottom:1px solid #d3d3d9}\nheader.light p{color:#55555c}header.light a{color:#8a4900}\n.mock{position:relative;overflow:hidden}\n.mock>img{display:block;width:100%}\n.mock>div{position:absolute}\n.mock>div img{display:block;width:100%}\n.pics:has(.mock){padding:0}\n.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d3d3d9}\n.bin{max-width:920px;margin:auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}\n.seg{display:flex;background:#ececef;border-radius:9px;padding:3px}\n.seg button{background:none;padding:7px 14px}\n.seg button[aria-pressed=true]{background:#121215;color:#fff}\n#mk{margin-inline-start:auto}#mk[hidden]+#cmp{margin-inline-start:auto}\n#cmp[aria-pressed=true]{background:#121215;color:#fff}\nmain{max-width:920px;margin:auto;padding:20px;display:grid;gap:18px}\nmain.cmp{max-width:1500px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));align-items:start}\n.card{background:#fff;border-radius:12px;overflow:hidden;border:3px solid transparent}\n.card.on{border-color:#f7931e}\n.ch{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #e6e6ea}\n.num{font-size:26px;font-weight:700;margin-inline-end:auto}\n.star{font-size:22px;line-height:1;padding:7px 11px;background:none;color:#77777f}\n.star[aria-pressed=true]{color:#b35f00}\n.pics{padding:10px 0}\n.pics img{display:block;width:100%;height:auto}\n.empty{text-align:center;padding:50px 10px;color:#55555c}\nfooter{position:fixed;inset:auto 0 0 0;background:#121215;color:#f4f1ea;z-index:6}\n.fin{max-width:920px;margin:auto;padding:14px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between}\n#sum{font-size:17px}\ndialog{border:0;border-radius:14px;padding:24px;width:min(680px,94vw);max-height:92vh;overflow:auto;color:inherit}\ndialog::backdrop{background:#000a}\ndialog h2{margin:0 0 12px;font-size:22px}\ndialog .pics{border:1px solid #d3d3d9;border-radius:8px;overflow:hidden;max-height:38vh;overflow-y:auto}\nlabel{display:block;margin:14px 0 4px;font-weight:600}\ntextarea{width:100%;font:inherit;border:1px solid #a9a9b2;border-radius:8px;padding:9px}\n.row{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}\n#ok{color:#22692b;font-weight:600}\n@media(max-width:600px){.hin{padding:18px 16px;gap:16px}.hin img{width:78px}h1{font-size:22px}.bin{padding:8px 12px}.seg button{padding:7px 10px}main{padding:12px}#mk,#mk[hidden]+#cmp{margin:0}.fin{padding:12px}}\n</style>\n</head>\n<body>\n<header><div class=\"hin\"><img id=\"logo\" alt=\"\"><div><h1 id=\"ttl\"></h1><p>סמנו בכוכב את מה שמצא חן בעיניכם, השוו, ובחרו. בסיום לחצו על הכפתור שלמטה ושלחו לנו את הבחירה.</p><p id=\"tel\"></p></div></div></header>\n<div class=\"bar\"><div class=\"bin\">\n<div class=\"seg\" id=\"mode\"><button data-v=\"one\">גופן אחד לכל הטקסט</button><button data-v=\"two\">כותרת וטקסט בנפרד</button></div>\n<div class=\"seg\" id=\"step\"><button data-v=\"head\">בחירת כותרת</button><button data-v=\"body\">בחירת טקסט</button></div>\n<button id=\"mk\"></button><button id=\"cmp\"></button></div></div>\n<main id=\"list\"></main>\n<footer><div class=\"fin\"><span id=\"sum\" aria-live=\"polite\"></span><button class=\"main\" id=\"done\">סיום ושליחת הבחירה</button></div></footer>\n<dialog id=\"dlg\"><h2>הבחירה שלכם</h2><div class=\"pics\" id=\"pv\"></div>\n<label for=\"note\">הערה (לא חובה)</label><textarea id=\"note\" rows=\"2\"></textarea>\n<label for=\"out\">זה הטקסט לשליחה</label><textarea id=\"out\" rows=\"5\" readonly></textarea>\n<div class=\"row\"><button class=\"main\" id=\"copy\">העתקת הבחירה שלי</button><button id=\"close\">חזרה לדוגמאות</button><span id=\"ok\" role=\"status\"></span></div>\n<p>אחרי ההעתקה, הדביקו את הטקסט בהודעה או במייל אלינו.</p></dialog>\n<script>\nconst D=/*DATA*/null;\nconst $=i=>document.getElementById(i), KEY='board-'+D.id;\nlet S={mode:'one',step:'head',one:null,head:null,body:null,fav:[],note:''};\ntry{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}\nlet cmp=false;\nconst canTwo=['head','body'].every(k=>D.parts.some(p=>p.k===k));\nif(!canTwo)S.mode='one';\nif(D.logo)$('logo').src=D.logo;else $('logo').hidden=true;$('logo').alt=D.biz||'';if(D.light)document.querySelector('header').className='light';let mock=!!D.mock;$('mk').hidden=!D.mock;\n$('ttl').textContent='בחירת גופן'+(D.client?' – '+D.client:'');\nif(D.phone){const a=document.createElement('a');a.href='tel:'+D.phone.replace(/[^\\d+]/g,'');a.textContent=D.phone;a.dir='ltr';$('tel').append((D.biz?D.biz+' · ':'')+'לשאלות: ',a)}else $('tel').textContent=D.biz||'';\n$('mode').hidden=!canTwo;$('note').value=S.note;\nconst slot=()=>S.mode==='one'?'one':S.step;\nconst partsFor=s=>D.parts.filter(p=>s==='one'||s===p.k);\nconst item=n=>D.items.find(i=>i.n===n);\nfunction mockup(box,num){const w=document.createElement('div'),b=new Image(),o=document.createElement('div');w.className='mock';b.src=D.mock.src;b.alt='';o.style.cssText='left:'+D.mock.l+'%;top:'+D.mock.t+'%;width:'+D.mock.w+'%';let g=0;for(const p of D.parts){const n=num(p),m=new Image();m.src=item(n).m[p.id];m.alt='דוגמה מספר '+n;m.style.marginTop=g+'%';g=p.mg;o.append(m)}w.append(b,o);box.append(w)}\nfunction save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}\nfunction pics(box,L,num){let g=0;for(const p of L){const n=num(p),m=new Image();m.src=item(n)[p.id];m.alt='דוגמה מספר '+n;m.style.marginTop=g/8+'%';g=p.g;box.append(m)}}\nfunction draw(){\n  save();const s=slot();\n  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.v===S.mode);\n  for(const b of $('step').children)b.setAttribute('aria-pressed',b.dataset.v===S.step);\n  $('step').hidden=S.mode==='one';\n  $('cmp').textContent=cmp?'חזרה לכל הדוגמאות':'השוואת המועדפים ('+S.fav.length+')';\n  $('mk').textContent=mock?'הצגת הטקסט בלבד':'הצגה על העיצוב';\n  $('cmp').setAttribute('aria-pressed',cmp);\n  const L=$('list');L.className=cmp?'cmp':'';L.replaceChildren();\n  const show=D.items.filter(i=>!cmp||S.fav.includes(i.n));\n  if(!show.length){const e=document.createElement('div');e.className='empty';e.textContent='עוד לא סימנתם מועדפים. לחצו על הכוכב שליד דוגמה כדי להוסיף אותה להשוואה.';L.append(e)}\n  for(const it of show){\n    const c=document.createElement('section');c.className='card'+(S[s]===it.n?' on':'');\n    const h=document.createElement('div');h.className='ch';\n    const n=document.createElement('span');n.className='num';n.textContent=it.n;\n    const st=document.createElement('button');st.className='star';const f=S.fav.includes(it.n);\n    st.textContent=f?'★':'☆';st.setAttribute('aria-pressed',f);st.setAttribute('aria-label','מועדף, דוגמה '+it.n);\n    st.onclick=()=>{S.fav=f?S.fav.filter(x=>x!==it.n):[...S.fav,it.n].sort((a,b)=>a-b);redraw()};\n    const b=document.createElement('button');const on=S[s]===it.n;b.className=on?'main':'';\n    b.textContent=on?'✓ נבחר':s==='one'?'בחירה':s==='head'?'בחירה לכותרת':'בחירה לטקסט';\n    b.onclick=()=>{S[s]=on?null:it.n;redraw()};\n    h.append(n,st,b);const p=document.createElement('div');p.className='pics';p.style.background=D.bg;mock?mockup(p,x=>s==='one'||s===x.k?it.n:S[x.k]||it.n):pics(p,partsFor(s),()=>it.n);c.append(h,p);L.append(c)}\n  const v=x=>x?'מספר '+x:'עוד לא נבחר';\n  $('sum').textContent=S.mode==='one'?'הבחירה: '+v(S.one):'כותרת: '+v(S.head)+' · טקסט: '+v(S.body);\n  $('done').disabled=!ready();$('done').style.opacity=ready()?1:.45;\n}\nfunction redraw(){const y=scrollY;draw();scrollTo(0,y)}\nconst ready=()=>S.mode==='one'?S.one:S.head&&S.body;\nfunction text(){\n  const used=S.mode==='one'?[S.one]:[S.head,S.body],o=S.fav.filter(n=>!used.includes(n));\n  const r=['בחירת גופן'+(D.client?' – '+D.client:''),'קוד לוח: '+D.id];\n  if(S.mode==='one')r.push('גופן לכל הטקסט: '+S.one);else r.push('גופן לכותרת: '+S.head,'גופן לטקסט: '+S.body);\n  if(o.length)r.push('מועדפים נוספים: '+o.join(', '));\n  if(S.note.trim())r.push('הערה: '+S.note.trim());\n  return r.join('\\n')}\n$('mode').onclick=e=>{if(e.target.dataset.v){S.mode=e.target.dataset.v;draw()}};\n$('step').onclick=e=>{if(e.target.dataset.v){S.step=e.target.dataset.v;draw()}};\n$('mk').onclick=()=>{mock=!mock;draw()};\n$('cmp').onclick=()=>{cmp=!cmp;draw();scrollTo(0,0)};\n$('done').onclick=()=>{const p=$('pv');p.replaceChildren();p.style.background=D.bg;\n  (mock?mockup:(b,f)=>pics(b,D.parts,f))(p,x=>S.mode==='one'?S.one:S[x.k]);\n  $('out').value=text();$('ok').textContent='';$('dlg').showModal()};\n$('note').oninput=()=>{S.note=$('note').value;save();$('out').value=text();$('ok').textContent=''};\n$('close').onclick=()=>$('dlg').close();\n$('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(text());ok=true}catch(e){$('out').select();try{ok=document.execCommand('copy')}catch(x){}}\n  if(!ok)$('out').select();$('ok').textContent=ok?'הועתק. עכשיו מדביקים ושולחים.':'סמנו את הטקסט שלמעלה והעתיקו אותו.'};\ndraw();\n<\/script>\n</body>\n</html>\n";
+const $=i=>document.getElementById(i);
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k);return e};
+const SAMPLE={title:'ספר חדש יוצא לאור',sub:'עם ביאור ומראי מקומות',body:'הטקסט הזה נועד לבדיקת קריאות. כדאי לשים לב לגובה האותיות, לרווח בין המילים ולמראה הכללי של הפסקה כשהיא מתפרסת על פני כמה שורות. גופן שנראה יפה בכותרת לא תמיד נוח לקריאה בגוף הספר.'};
+const SAMPLE_EN={title:'A new book is now in print',sub:'With notes and sources',body:'This text is here to test how well a typeface reads. Look at the height of the letters, the space between the words, and the overall colour of the paragraph once it runs over several lines.',note:'Note: smaller text goes here, such as a footnote.'};
+SAMPLE.note='הערה: כאן נכנס טקסט קטן יותר, למשל הערת שוליים או ציון מקור.';
+const DEF={title:{size:60,lh:1.2,ls:0,gap:16,al:'center'},sub:{size:32,lh:1.3,ls:0,gap:16,al:'center'},body:{size:25,lh:1.5,ls:0,gap:16,al:'justify'},note:{size:16,lh:1.5,ls:0,gap:16,al:'justify'}};
+const def=p=>DEF[p.d], smp=(d,l)=>(l==='en'?SAMPLE_EN:SAMPLE)[d];
+const mk=(d,l)=>({id:'p'+Math.random().toString(36).slice(2,9),d,k:d==='title'||d==='sub'?'head':'body',t:smp(d,l),...DEF[d]});
+const PRE_EN={abc:'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz',num:'0123456789 (2026) – “quote”; A, B?'};
+const PRE={abc:'אבגדהוזחטיכלמנסעפצקרשת ךםןףץ',nik:'שָׁלוֹם וּבְרָכָה, בְּשָׁעָה טוֹבָה וּמֻצְלַחַת',num:'0123456789 (תשפ״ז) – "ציטוט"; א׳, ב׳?'};
+const defaults=()=>{const parts=['title','sub','body'].map(d=>mk(d,'he')),other=['title','sub','body'].map(d=>mk(d,'en'));return{lang:'he',parts,other,fg:'#000000',bg:'#ffffff',cur:parts[0].id,view:'list',heb:true,fav:[],fams:{},sel:[],face:{},boards:[],phone:'',biz:'',logo:'',logoLight:false,marks:'',cmp:[],pw:85,px:0,py:0}};
+function migrate(s){if(s.parts&&!Array.isArray(s.parts)){const o=s.parts,pf=s.pageFont||{};s.parts=['title','sub','body'].map(d=>({...mk(d,'he'),...o[d],font:pf[d]}));s.cur=s.parts[0].id}delete s.pageFont;return s}
+let P=defaults();
+try{const s=JSON.parse(localStorage.getItem('sofpasuk-fonts')||'null');if(s)P={...P,...migrate(s)}}catch(e){}
+let saveErr=false;
+function save(){try{localStorage.setItem('sofpasuk-fonts',JSON.stringify(P))}catch(e){saveErr=true}}
+let F=[],byName=new Map(),shown=[],famSel='all';
+
+/* ---------- font file parsing ---------- */
+function sfnt(buf){const v=new DataView(buf);let o=0;if(v.getUint32(0)===0x74746366)o=v.getUint32(12);
+  const T={},n=v.getUint16(o+4);for(let i=0;i<n;i++){const p=o+12+i*16;let t='';for(let j=0;j<4;j++)t+=String.fromCharCode(v.getUint8(p+j));T[t]=v.getUint32(p+8)}return{v,T}}
+function cover(buf){ // -> sorted [from,to,...] of supported code points
+  const{v,T}=sfnt(buf),c=T.cmap;if(!c)return[];
+  let best=null,rank=-1;const n=v.getUint16(c+2);
+  for(let i=0;i<n;i++){const p=v.getUint16(c+4+i*8),e=v.getUint16(c+6+i*8),o=c+v.getUint32(c+8+i*8),f=v.getUint16(o);
+    if(![4,12].includes(f))continue;const r=(p===3&&e===10||p===0&&f===12)?3:(p===3&&e===1||p===0)?2:0;if(r>rank){rank=r;best=o}}
+  if(best===null)return[];const R=[],o=best,add=x=>{const l=R.length;if(l&&R[l-1]===x-1)R[l-1]=x;else R.push(x,x)};
+  if(v.getUint16(o)===12){const g=v.getUint32(o+12);for(let i=0;i<g;i++)R.push(v.getUint32(o+16+i*12),v.getUint32(o+20+i*12))}
+  else{const s=v.getUint16(o+6)/2,E=o+14,B=E+s*2+2,DL=B+s*2,RO=DL+s*2;
+    for(let i=0;i<s;i++){const a=v.getUint16(B+i*2),z=v.getUint16(E+i*2),d=v.getUint16(DL+i*2),r=v.getUint16(RO+i*2);
+      for(let ch=a;ch<=z&&ch<65535;ch++){let g;if(!r)g=(ch+d)&65535;else{const q=RO+i*2+r+(ch-a)*2;g=q+1<v.byteLength?v.getUint16(q):0;if(g)g=(g+d)&65535}if(g)add(ch)}}}
+  return R}
+const has=(R,c)=>{for(let i=0;i<R.length;i+=2)if(c>=R[i]&&c<=R[i+1])return true;return false};
+function names(buf){const{v,T}=sfnt(buf),b=T.name,out={};if(!b)return out;const n=v.getUint16(b+2),so=b+v.getUint16(b+4);
+  for(let i=0;i<n;i++){const r=b+6+i*12,pl=v.getUint16(r),lang=v.getUint16(r+4),id=v.getUint16(r+6),len=v.getUint16(r+8),o=so+v.getUint16(r+10);
+    if(pl!==3||![1,2,16,17].includes(id)||(out[id]&&lang!==0x409))continue;let s='';for(let j=0;j<len;j+=2)s+=String.fromCharCode(v.getUint16(o+j));out[id]=s}
+  return{family:out[16]||out[1],style:out[17]||out[2]||'Regular'}}
+
+/* ---------- coverage cache ---------- */
+const DB=new Promise(r=>{try{const q=indexedDB.open('sofpasuk-fonts',1);q.onupgradeneeded=()=>q.result.createObjectStore('cov');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+async function dbAll(){const d=await DB;if(!d)return new Map();return new Promise(r=>{const s=d.transaction('cov').objectStore('cov'),k=s.getAllKeys(),v=s.getAll();v.onsuccess=()=>r(new Map(k.result.map((x,i)=>[x,v.result[i]])));v.onerror=()=>r(new Map())})}
+async function dbPut(k,v){const d=await DB;if(d)try{d.transaction('cov','readwrite').objectStore('cov').put(v,k)}catch(e){}}
+
+/* ---------- loading ---------- */
+let uid=0;
+const wt=s=>/thin|hairline/i.test(s)?100:/(extra|ultra)\s*light/i.test(s)?200:/light/i.test(s)?300:/medium/i.test(s)?500:/(semi|demi)\s*bold/i.test(s)?600:/(extra|ultra)\s*bold/i.test(s)?800:/black|heavy/i.test(s)?900:/bold/i.test(s)?700:400;
+const it=s=>/italic|oblique/i.test(s)?1:0;
+function addFaces(list){
+  for(const d of list){const fam=(d.family||'').trim()||'(ללא שם)';let f=byName.get(fam);
+    if(!f){f={name:fam,faces:[],cov:null};byName.set(fam,f);F.push(f)}
+    if(f.faces.some(x=>x.style===d.style))continue; // duplicate copy of the same weight
+    f.faces.push({style:d.style||'Regular',full:d.fullName,ps:d.postscriptName,blob:()=>d.blob(),css:'lf'+(++uid),p:null})}
+  for(const f of F)f.faces.sort((a,b)=>it(a.style)-it(b.style)||wt(a.style)-wt(b.style));
+  F.sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}))}
+const near=(f,w)=>f.faces.reduce((b,x)=>{const c=y=>Math.abs(wt(y.style)-w)+it(y.style)*1000;return c(x)<c(b)?x:b});
+const faceOf=f=>f.faces.find(x=>x.style===P.face[f.name])||near(f,400);
+function load(x){return x.p||(x.p=(async()=>{
+  const q=s=>'local("'+String(s).replace(/["\\]/g,'\\$&')+'")',src=[x.full,x.ps].filter(Boolean).map(q).join(',');
+  let ff;try{if(!src)throw 0;ff=await new FontFace(x.css,src).load()}catch(e){
+    try{ff=await new FontFace(x.css,await(await x.blob()).arrayBuffer()).load()}catch(e2){x.bad=true;return false}}
+  document.fonts.add(ff);return true})())}
+async function start(auto){
+  $('go').disabled=true;
+  try{if(!window.queryLocalFonts)throw{name:'none'};
+    const L=await queryLocalFonts();if(!L.length)throw{name:'NotAllowedError'};addFaces(L);open_()}
+  catch(e){$('go').disabled=false;console.info('fonts',e.name,e.message);if(auto===true)return;$('smsg').className='err';
+    $('smsg').textContent=e.name==='none'?'הדפדפן הזה לא יודע לקרוא את הגופנים המותקנים. פתח את הקובץ בכרום או באדג׳, או בחר קובצי גופן.':'לא ניתן אישור לקרוא את הגופנים. לחץ שוב ואשר, או פתח את ההרשאות דרך הסמל שליד שורת הכתובת.'}}
+async function addFiles(files){const L=[];let bad=0;for(const f of files)try{const n=names(await f.arrayBuffer());L.push({family:n.family||f.name,style:n.style||'Regular',blob:async()=>f})}catch(e){bad++}
+  addFaces(L);if(L.length)open_();if(bad)say('קבצים שלא נקראו: '+bad,'ייתכן שהם פגומים או שאינם קובצי גופן.')}
+let scanning=0;
+async function open_(){$('start').hidden=true;$('app').hidden=false;P.sel=P.sel.filter(n=>byName.has(n));sync();
+  const run=++scanning,C=await dbAll(),todo=F.filter(f=>{if(!f.cov){const c=C.get(near(f,400).ps);if(c)f.cov=c}return!f.cov});
+  let done=0;$('view').replaceChildren(el('div',{className:'none'},'בודק באילו גופנים יש עברית. זה קורה רק בפעם הראשונה.'));
+  await Promise.all(Array.from({length:6},async()=>{while(todo.length&&run===scanning){const f=todo.shift(),x=near(f,400);
+    try{f.cov=cover(await(await x.blob()).arrayBuffer());if(x.ps)dbPut(x.ps,f.cov)}catch(e){f.cov=[]}
+    if(++done%10===0)$('count').textContent='בודק גופנים: נשארו '+todo.length}}));
+  if(run===scanning)draw()}
+
+/* ---------- search, incl. Hebrew spelling of Latin names ---------- */
+const HL={ב:'b',ג:'g',ד:'d',ה:'h',ז:'z',ח:'h',ט:'t',כ:'k',ך:'k',ל:'l',מ:'m',ם:'m',נ:'n',ן:'n',ס:'s',פ:'f',ף:'f',צ:'z',ץ:'z',ק:'k',ר:'r',ש:'s',ת:'t'};
+const AL={'רשי':'rashi','רש"י':'rashi','וילנא':'vilna','וילנה':'vilna','סתם':'stam','סת"ם':'stam','אריאל':'arial','דוד':'david','הדסה':'hadas','מרים':'miriam','עברי':'ivri'};
+const sk=s=>s.toLowerCase().replace(/tz|ts/g,'z').replace(/sh/g,'s').replace(/ch|kh/g,'h').replace(/ph|p/g,'f').replace(/th/g,'t').replace(/ck|c|q/g,'k').replace(/v|w/g,'b').replace(/[^a-z]|[aeiouy]/g,'').replace(/(.)\1+/g,'$1');
+function match(f,q){const n=f.name.toLowerCase();if(!q||n.includes(q))return true;if(!/[א-ת]/.test(q))return false;
+  if(AL[q])return n.includes(AL[q]);
+  const k=[...q].map(c=>HL[c]||'').join('').replace(/(.)\1+/g,'$1');return k.length>=2&&sk(f.name).includes(k)}
+const isLang=f=>P.lang==='en'?f.cov&&has(f.cov,65)&&has(f.cov,97)&&has(f.cov,122):isHeb(f);
+const NIK=[0x5B0,0x5B4,0x5B5,0x5B6,0x5B7,0x5B8,0x5B9,0x5BC,0x5C1,0x5C2],TAM=[0x591,0x594,0x596,0x597,0x59A,0x5A3,0x5A4,0x5A5,0x5A8];
+const mk_=f=>P.lang==='en'||!P.marks||NIK.every(c=>has(f.cov,c))&&(P.marks==='nik'||TAM.every(c=>has(f.cov,c)));
+const isHeb=f=>f.cov&&has(f.cov,0x5D0)&&has(f.cov,0x5E9)&&has(f.cov,0x5EA);
+function missing(f,t){if(!f.cov)return[];return[...new Set(t.normalize('NFC'))].filter(c=>c>' '&&!/\p{Cf}/u.test(c)&&!has(f.cov,c.codePointAt(0)))}
+
+/* ---------- drawing ---------- */
+const cur=()=>P.parts.find(p=>p.id===P.cur)||P.parts[0];
+const pn=p=>{const L=P.parts.filter(x=>x.k===p.k),n=p.k==='head'?'כותרת':'פסקה';return L.length>1?n+' '+(L.indexOf(p)+1):n};
+const KS=['size','lh','ls','gap'];let gone=null;
+const dir=t=>/[א-ת]/.test(t)||!/[a-z]/i.test(t)?'rtl':'ltr';
+function style(e,p,x){Object.assign(e.style,{fontSize:p.size+'px',lineHeight:p.lh,letterSpacing:p.ls/1000+'em',textAlign:p.al,color:P.fg,background:P.bg,direction:dir(p.t),fontFamily:x?x.css+',Arial':''});e.textContent=p.t}
+function seg(id,v){for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)}
+function sync(){const p=cur(),ix=P.parts.indexOf(p);P.cur=p.id;$('parts').replaceChildren(...P.parts.map(x=>el('button',{'data-v':x.id},pn(x))));seg('parts',P.cur);seg('al',p.al);seg('lang',P.lang);$('hebT').textContent=P.lang==='en'?'רק עם אנגלית':'רק עם עברית';$('pre').querySelector('[data-v=nik]').hidden=P.lang==='en';$('up').disabled=!ix;$('dn').disabled=$('gapW').hidden=ix===P.parts.length-1;$('rm').disabled=P.parts.length<2;$('un').hidden=!gone;for(const b of document.querySelectorAll('aside .rs')){const k=b.dataset.r;b.disabled=k==='col'?P.fg==='#000000'&&P.bg==='#ffffff':p[k]===def(p)[k]}seg('vw',P.view);if($('txt').value!==p.t)$('txt').value=p.t;
+  for(const k of KS){$(k).value=p[k];if(document.activeElement!==$(k+'N'))$(k+'N').value=p[k]}
+  $('fg').value=P.fg;$('bg').value=P.bg;$('heb').checked=P.heb;$('marks').value=P.marks;$('marks').hidden=P.lang==='en';tray();fams()}
+function tray(){const n=P.sel.length;$('tn').textContent=n?'סומנו '+n+' גופנים ללקוח':'סמן גופנים כדי להכין מהם לוח ללקוח';for(const i of['tclr','tfam','tbrd'])$(i).disabled=!n}
+function fams(){const B=(v,t)=>el('button',{onclick(){famSel=v;fams();draw()},'aria-pressed':famSel===v},t);
+  $('fam').replaceChildren(B('all','הכול'),B('fav','★ מועדפים '+P.fav.length),B('sel','מסומנים '+P.sel.length),...Object.keys(P.fams).map(k=>B('f:'+k,k+' '+P.fams[k].length)));
+  const A=(t,fn)=>el('button',{className:'link',onclick:fn},t);
+  $('fam').append(el('button',{className:'main',id:'nf',onclick(){famDlg()}},'+ משפחה חדשה'),A('הצעת משפחות',autoFam));
+  if(famSel.startsWith('f:')){const k=famSel.slice(2);$('fam').append(A('עריכת המשפחה',()=>famDlg(k)),A('מחיקת המשפחה',()=>ask('למחוק את המשפחה "'+k+'"?','הגופנים עצמם לא יימחקו.','מחיקה',()=>{delete P.fams[k];famSel='all';save();fams();draw()})))}
+  if(Object.keys(P.fams).length)$('fam').append(A('שמירת משפחות לקובץ',()=>dl(new Blob([JSON.stringify({app:'sofpasuk-families',fams:P.fams})],{type:'application/json'}),'משפחות גופנים.json')));
+  $('fam').append(A('טעינת משפחות מקובץ',()=>$('ffam').click()))}
+// create or edit a family: name, search, live previews
+const KNOWN=[['פרנקריהל',/frank|frnew/i],['נרקיס',/narkis/i],['דוד',/david/i],['וילנא',/viln/i],['רש״י',/(^|[^k])rashi/i],['הדסה',/hadas/i],['מרים',/mir[iy]am/i],['אהרוני',/aharoni/i],['סת״ם',/stam(?!p)/i],['קורן',/koren/i],['דרוגולין',/dro?u?golin|drugulin/i],['חצבי',/hatzvi/i],['קרן',/keren/i],['אריאל',/^arial/i],['כתב יד',/ksav ?yad|ktav ?yad|handwrit/i]];
+function autoFam(){
+  const heb=F.filter(isHeb),used=new Set(),G=[];
+  for(const[n,re]of KNOWN){const L=heb.filter(f=>re.test(f.name)).map(f=>f.name);L.forEach(x=>used.add(x));if(L.length>1)G.push({n,L,on:true})}
+  const pre=/^(ab|ba|baw|fb|pft|mft|mf|ot|oh|os|nbm|opr|tm|oz|o\d|aaa|guttman|adobe|microsoft|ms)$/i,M=new Map();
+  for(const f of heb)if(!used.has(f.name)){const w=f.name.replace(/[\u200e\u200f•]/g,' ').split(/[\s_\-]+/).filter(x=>x&&!pre.test(x))[0];if(!w||w.length<4||/^\d/.test(w))continue;const k=w.toLowerCase();if(!M.has(k))M.set(k,{n:w,L:[],on:false});M.get(k).L.push(f.name)}
+  const more=[...M.values()].filter(g=>g.L.length>=3).sort((a,b)=>b.L.length-a.L.length);
+  const row=g=>{const i=el('input',{type:'text',value:g.n,'aria-label':'שם המשפחה',oninput(){g.n=i.value}});return el('div',{className:'sg'},el('div',{className:'line'},el('input',{type:'checkbox',checked:g.on,'aria-label':'יצירת '+g.n,onchange(e){g.on=e.target.checked}}),i,g.L.length+' גופנים',P.fams[g.n]?el('span',{className:'warn'},'כבר קיימת, הגופנים יתווספו לה'):''),el('details',{},el('summary',{},'אילו גופנים?'),el('p',{dir:'ltr'},g.L.join(', '))))};
+  if(!G.length&&!more.length)return say('אין הצעות','לא נמצאו קבוצות של גופנים עם שמות דומים.');
+  show(el('h2',{},'הצעת משפחות'),el('p',{},'הקיבוץ הוא לפי שם הגופן ולא לפי הצורה שלו. אפשר לשנות שמות, ולערוך כל משפחה אחר כך.'),el('div',{className:'scroll'},...G.map(row),...(more.length?[el('div',{className:'sg'},el('b',{},'סדרות נוספות לפי שם')),...more.map(row)]:[])),
+    el('div',{className:'end'},el('button',{className:'main',id:'afok',onclick(){let c=0;for(const g of[...G,...more])if(g.on&&g.n.trim()){const k=g.n.trim();P.fams[k]=[...new Set([...(P.fams[k]||[]),...g.L])];c++}save();dlg.close();fams();draw();if(c)say('המשפחות נוצרו','נוספו או עודכנו '+c+' משפחות.')}},'יצירת המסומנות'),closeB('ביטול')))}
+function famDlg(old,start,cmp){
+  const S=new Set(old?P.fams[old]:(start||[]).filter(n=>byName.has(n))),nm=el('input',{type:'text',value:old||'',placeholder:'למשל: פרנקריהל'}),q=el('input',{type:'text',placeholder:'אפשר גם בעברית'}),box=el('div',{className:'scroll pk'}),n=el('b');
+  let only=false,vis=[],o2,tm;const cnt=()=>{n.textContent='נבחרו '+S.size+' גופנים'};
+  const list=()=>{cnt();o2&&o2.disconnect();const s=q.value.trim().toLowerCase();vis=F.filter(f=>(only?S.has(f.name):(!P.heb||isLang(f)||S.has(f.name)))&&match(f,s));
+    o2=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){o2.unobserve(e.target);const x=faceOf(e.target._f);load(x).then(()=>e.target.lastChild.style.fontFamily=x.css+',Arial')}},{root:box,rootMargin:'200px'});
+    box.replaceChildren(...vis.map(f=>{const c=el('input',{type:'checkbox',checked:S.has(f.name),onchange(){c.checked?S.add(f.name):S.delete(f.name);cnt()}}),r=el('label',{className:'pick'},c,el('bdi',{},f.name),el('span',{},(cur().t.trim()||SAMPLE.title).slice(0,40)));r._f=f;o2.observe(r);return r}));
+    if(!vis.length)box.append(el('div',{className:'none'},'אין גופנים להצגה.'))};
+  const ob=el('button',{className:'link',onclick(){only=!only;ob.textContent=only?'הצגת כל הגופנים':'הצגת הנבחרים בלבד';list()}},'הצגת הנבחרים בלבד'),err=el('span',{className:'warn',hidden:true});
+  const ok=()=>{if(cmp){if(!S.size||S.size>4){err.hidden=false;err.textContent=S.size?'אפשר להשוות עד 4 גופנים':'צריך לסמן לפחות גופן אחד';return}P.cmp=[...S];save();dlg.close();draw();return}const k=nm.value.trim(),bad=!k?'צריך לכתוב שם למשפחה':!S.size?'צריך לסמן לפחות גופן אחד':k!==old&&P.fams[k]?'כבר יש משפחה בשם הזה':'';err.hidden=!bad;err.textContent=bad;if(bad)return;
+    const N={};for(const x in P.fams)N[x===old?k:x]=x===old?[...S]:P.fams[x];N[k]=[...S];P.fams=N;famSel='f:'+k;$('q').value='';save();dlg.close();fams();draw()};
+  q.oninput=()=>{clearTimeout(tm);tm=setTimeout(list,150)};nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();q.focus()}};
+  show(el('h2',{},cmp?'גופנים להשוואה (עד 4)':old?'עריכת משפחה':'משפחה חדשה'),el('div',{className:'two'},cmp?'':el('label',{},'שם המשפחה',nm),el('label',{},'חיפוש גופנים להוספה',q)),el('div',{className:'line'},n,el('button',{className:'link',hidden:!!cmp,onclick(){for(const f of vis)S.add(f.name);list()}},'סימון כל מה שמוצג'),ob),box,el('div',{className:'end'},el('button',{className:'main',id:'fok',onclick:ok},cmp?'השוואה':'שמירת המשפחה'),closeB('ביטול'),err));list();(cmp?q:nm).focus()}
+// add one font to families
+function addTo(f){const K=Object.keys(P.fams);if(!K.length)return famDlg(null,[f.name]);
+  show(el('h2',{},'לאילו משפחות לשייך?'),el('p',{},el('bdi',{},f.name)),...K.map(k=>{const c=el('input',{type:'checkbox',checked:P.fams[k].includes(f.name),onchange(){P.fams[k]=c.checked?[...P.fams[k],f.name]:P.fams[k].filter(x=>x!==f.name);save();fams()}});return el('p',{},el('label',{className:'line'},c,k))}),
+    el('div',{className:'end'},el('button',{className:'main',onclick(){dlg.close();if(famSel.startsWith('f:'))draw()}},'סיום'),el('button',{onclick(){famDlg(null,[f.name])}},'+ משפחה חדשה')))}
+let io;
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),only=famSel==='fav'?P.fav:famSel==='sel'?P.sel:famSel.startsWith('f:')?P.fams[famSel.slice(2)]||[]:null,set=only&&new Set(only);
+  shown=F.filter(f=>(!P.heb||isLang(f))&&mk_(f)&&(!set||set.has(f.name))&&match(f,q));
+  $('count').textContent=shown.length+' מתוך '+F.length+' גופנים';
+  if(io)io.disconnect();const V=$('view');V.replaceChildren();V.className=P.view==='two'?'cols2':'';
+  if(P.view==='page')return drawPage(V);
+  if(P.view==='cmp')return drawCmp(V);
+  if(!shown.length)return V.append(el('div',{className:'none'},'אין גופנים להצגה. נסה לנקות את החיפוש או לבחור "הכול".'));
+  io=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){io.unobserve(e.target);e.target._show()}},{root:V,rootMargin:'500px'});
+  const fr=document.createDocumentFragment();
+  for(const f of shown){
+    const cb=el('input',{type:'checkbox',checked:P.sel.includes(f.name)}),sm=el('div',{className:'sm'}),w=el('span',{className:'warn',hidden:true});
+    const st=el('button',{className:'star'}),row=el('div',{className:'item'+(cb.checked?' sel':'')});
+    const star=()=>{const o=P.fav.includes(f.name);st.textContent=o?'★':'☆';st.setAttribute('aria-pressed',o);st.setAttribute('aria-label','מועדף: '+f.name)};star();
+    st.onclick=()=>{P.fav=P.fav.includes(f.name)?P.fav.filter(x=>x!==f.name):[...P.fav,f.name];star();save();fams()};
+    cb.onchange=()=>{P.sel=cb.checked?[...P.sel,f.name]:P.sel.filter(x=>x!==f.name);row.classList.toggle('sel',cb.checked);save();tray();fams()};
+    const h=el('div',{className:'ih'},el('label',{},cb,el('bdi',{},f.name)),st);
+    if(f.faces.length>1)h.append(faceSel(f,faceOf(f).style,v=>{P.face[f.name]=v;save();row._show()}));
+    h.append(el('button',{className:'link',onclick(e){copy(f.name,e.target)}},'העתקת השם'),el('button',{className:'link',onclick(){addTo(f)}},'+ למשפחה'),w);
+    row._upd=()=>{style(sm,cur(),row._on?faceOf(f):null);const m=missing(f,cur().t);w.hidden=!m.length&&!faceOf(f).bad;w.textContent=faceOf(f).bad?'הגופן לא נטען':'חסרים תווים: '+m.slice(0,6).map(c=>/\p{M}/u.test(c)?'◌'+c:c).join(' ')+(m.length>6?' ועוד':'')};
+    row._show=()=>{load(faceOf(f)).then(()=>{row._on=true;row._upd()})};
+    row.append(h,sm);row._upd();io.observe(row);fr.append(row)}
+  V.append(fr)}
+function faceSel(f,v,cb){const s=el('select',{'aria-label':'משקל'});for(const x of f.faces)s.append(el('option',{value:x.style},x.style));s.value=v;s.onchange=()=>cb(s.value);return s}
+function drawCmp(V){
+  if(!P.cmp.some(n=>byName.has(n)))P.cmp=P.sel.slice(0,3);
+  const L=P.cmp.map(n=>byName.get(n)).filter(Boolean),pickB=()=>el('button',{className:'main',id:'cpick',onclick(){famDlg(null,P.cmp,true)}},'בחירת גופנים להשוואה');
+  if(!L.length)return V.append(el('div',{className:'none'},'כאן רואים עד 4 גופנים זה לצד זה, על כל הטקסט.',el('br'),el('br'),pickB()));
+  const box=el('div',{id:'cmpv'}),cols=[];
+  for(const f of L){const bd=el('div',{className:'bd'}),h=el('div',{className:'ih'},el('b',{},el('bdi',{},f.name)));
+    if(f.faces.length>1)h.append(faceSel(f,P.face[f.name]||near(f,400).style,v=>{P.face[f.name]=v;save();pageUpd()}));
+    const s=el('button',{className:'link',onclick(){P.sel=P.sel.includes(f.name)?P.sel.filter(x=>x!==f.name):[...P.sel,f.name];save();tray();fams();pageUpd()}});
+    h.append(s,el('button',{className:'link',onclick(){P.cmp=P.cmp.filter(x=>x!==f.name);if(!P.cmp.length)P.cmp=[];save();L.length>1?draw():(P.view='list',save(),sync(),draw())}},'הסרה'));
+    const c=el('div',{className:'cc'},h,bd);box.append(c);cols.push({f,bd,c,s})}
+  V.append(el('div',{style:'padding:14px 16px 0'},pickB()),box);
+  pageUpd=()=>{for(const{f,bd,c,s}of cols){s.textContent=P.sel.includes(f.name)?'סומן ללקוח ✓':'סימון ללקוח';bd.style.background=P.bg;bd.style.zoom=c.clientWidth/800;bd.replaceChildren(...P.parts.map((p,i)=>{const x=P.face[f.name]?faceOf(f):near(f,p.d==='title'?700:400),d=el('div');load(x);style(d,p,x);if(i<P.parts.length-1)d.style.marginBottom=p.gap+'px';return d}))}};
+  pageUpd();new ResizeObserver(()=>{for(const{bd,c}of cols)bd.style.zoom=c.clientWidth/800}).observe(box)}
+function pf(p){return byName.get(p.font)||shown[0]||F[0]}
+const pface=p=>{const f=pf(p);return f.faces.find(x=>x.style===(p.face||P.face[f.name]))||near(f,p.d==='title'?700:400)};
+function pick(f){if(!f)return;const p=cur();p.font=f.name;delete p.face;save();pageUpd()}
+function step(d){if(!shown.length)return;const i=shown.indexOf(pf(cur()));pick(shown[Math.max(0,Math.min(shown.length-1,i+d))])}
+let pageUpd=()=>{},bgImg=null;
+function drawPage(V){
+  const N=el('div',{id:'names'}),info=el('div',{id:'pf'}),blk=el('div',{id:'blk'}),paper=el('div',{id:'paper'},blk),bar=el('div',{id:'pgbar'}),bt=new Map();
+  for(const f of shown){const b=el('button',{dir:'auto',title:f.name,onclick(){pick(f)}},f.name);bt.set(f.name,b);N.append(b)}
+  const w=el('input',{type:'range',min:30,max:100,value:P.pw,'aria-label':'רוחב הטקסט באחוזים'}),wn=el('span'),ico=(k,t)=>{const b=document.querySelector('.rs').cloneNode(true);b.disabled=false;b.title=t;b.setAttribute('aria-label',t);b.onclick=k;return b};
+  w.oninput=()=>{P.pw=+w.value;save();pos()};
+  const pos=()=>{w.value=P.pw;wn.textContent=P.pw+'%';blk.style.width=P.pw+'%';blk.style.transform='translate('+P.px+'px,'+P.py+'px)'};
+  const bgb=el('button',{onclick(){if(bgImg){bgImg=null;pageUpd()}else $('fbg').click()}});
+  bar.append(el('button',{onclick(){step(-1)}},'הגופן הקודם'),el('button',{onclick(){step(1)}},'הגופן הבא'),el('label',{},'רוחב הטקסט',w,wn),ico(()=>{P.pw=85;save();pos()},'איפוס רוחב הטקסט לברירת המחדל'),el('span',{},'מיקום הטקסט (גוררים אותו)'),ico(()=>{P.px=P.py=0;save();pos()},'החזרת הטקסט למקומו'),bgb);
+  let dr=null;blk.onpointerdown=e=>{dr={x:e.clientX-P.px,y:e.clientY-P.py,sx:e.clientX,sy:e.clientY,on:false}};
+  blk.onpointermove=e=>{if(!dr)return;if(!dr.on&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<5)return;if(!dr.on){dr.on=true;blk.setPointerCapture(e.pointerId)}P.px=Math.round(e.clientX-dr.x);P.py=Math.round(e.clientY-dr.y);pos()};
+  blk.onpointerup=blk.onpointercancel=()=>{if(dr&&dr.on)save();dr=null};
+  pageUpd=()=>{const c=cur(),f=pf(c);paper.style.backgroundColor=P.bg;paper.style.backgroundImage=bgImg?'url('+bgImg.url+')':'none';paper.style.height=bgImg?Math.round(800*bgImg.h/bgImg.w)+'px':'';paper.style.minHeight=bgImg?'0':'';bgb.textContent=bgImg?'הסרת תמונת הרקע':'תמונת רקע מהעיצוב';pos();
+    info.replaceChildren();blk.replaceChildren();
+    P.parts.forEach((p,i)=>{const x=pface(p),d=el('div',{onclick(){P.cur=p.id;save();sync();pageUpd()}});style(d,p,x);d.style.background='none';d.style.marginBottom=i<P.parts.length-1?p.gap+'px':0;blk.append(d);load(x);
+      info.append(el('button',{'aria-pressed':p===c,onclick(){P.cur=p.id;save();sync();pageUpd()}},el('small',{},pn(p)),el('bdi',{},pf(p).name)))});
+    if(f.faces.length>1)info.append(faceSel(f,pface(c).style,v=>{c.face=v;c.font=f.name;save();pageUpd()}));
+    const o=P.fav.includes(f.name),s=P.sel.includes(f.name),tg=(a,on)=>on?a.filter(x=>x!==f.name):[...a,f.name],L=(t,fn)=>el('button',{className:'link',onclick:fn},t);
+    info.append(el('button',{className:'star','aria-pressed':o,'aria-label':'מועדף',onclick(){P.fav=tg(P.fav,o);save();fams();pageUpd()}},o?'★':'☆'),L(s?'סומן ללקוח ✓':'סימון ללקוח',()=>{P.sel=tg(P.sel,s);save();tray();fams();pageUpd()}),L('+ למשפחה',()=>addTo(f)),L('העתקת השם',e=>copy(f.name,e.target)),L('אותו גופן לכל החלקים',()=>{for(const p of P.parts){p.font=f.name;delete p.face}save();pageUpd()}));
+    const m=missing(f,c.t);if(m.length)info.append(el('span',{className:'warn'},'חסרים תווים: '+m.slice(0,6).join(' ')));
+    for(const[n,b]of bt)b.setAttribute('aria-pressed',n===f.name);bt.get(f.name)?.scrollIntoView({block:'nearest'})};
+  V.append(el('div',{id:'pg'},N,el('div',{id:'stage'},info,bar,paper)));pageUpd()}
+function upd(){save();sync();if(P.view==='page'||P.view==='cmp')pageUpd();else for(const r of $('view').children)r._upd&&r._upd()}
+async function copy(t,b){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}const o=b.textContent;b.textContent=ok?'הועתק':'ההעתקה נכשלה';setTimeout(()=>b.textContent=o,1200)}
+
+/* ---------- dialogs ---------- */
+const dlg=$('dlg');
+function show(...k){dlg.replaceChildren(...k);if(!dlg.open)dlg.showModal()}
+const closeB=t=>el('button',{onclick(){dlg.close()}},t||'סגירה');
+function say(h,t){show(el('h2',{},h),el('p',{},t),el('div',{className:'end'},closeB()))}
+function ask(h,t,y,fn){show(el('h2',{},h),el('p',{},t),el('div',{className:'end'},el('button',{className:'main',onclick(){dlg.close();fn()}},y),closeB('ביטול')))}
+function dl(blob,name){const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+const safe=s=>s.replace(/[\\/:*?"<>|]+/g,' ').trim();
+
+/* ---------- my details ---------- */
+async function shrink(file,max,type){const u=URL.createObjectURL(file),m=await img(u),k=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(m.width*k));c.height=Math.max(1,Math.round(m.height*k));const g=c.getContext('2d');if(type==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);return{c,g,url:c.toDataURL(type,.9),w:c.width,h:c.height}}
+function bizDlg(then){
+  const nm=el('input',{type:'text',value:P.biz,placeholder:'למשל: סטודיו אור'}),ph=el('input',{type:'text',value:P.phone,dir:'ltr'}),pv=el('div',{className:'logo'});let lg=P.logo,li=P.logoLight;
+  const lt=el('input',{type:'checkbox',onchange(){li=lt.checked;up()}}),rmv=el('button',{onclick(){lg='';up()}},'הסרת הלוגו');
+  const up=()=>{lt.checked=li;rmv.hidden=!lg;pv.style.background=li?'#fff':'#121215';pv.style.color=li?'#1e1e1e':'#f4f1ea';pv.replaceChildren(lg?el('img',{src:lg,alt:'הלוגו'}):'בלי לוגו')};up();
+  $('flogo').onchange=async e=>{const f=e.target.files[0];e.target.value='';try{const r=await shrink(f,500,'image/png'),d=r.g.getImageData(0,0,r.w,r.h).data;let s=0,n=0;for(let i=0;i<d.length;i+=16)if(d[i+3]>128){s+=.3*d[i]+.59*d[i+1]+.11*d[i+2];n++}lg=r.url;const solid=n>d.length/16*.97;li=solid?s/n>140:s/n<140;up()}catch(x){pv.textContent='הקובץ לא נקרא. אפשר לבחור PNG או JPG.'}};
+  show(el('h2',{},'הפרטים שלי ללוח'),el('p',{},'מה שתכתוב כאן יופיע בלוחות שתשלח ללקוחות. הכול נשמר רק במחשב הזה, ואפשר להשאיר ריק.'),el('div',{className:'two'},el('label',{},'שם העסק',nm),el('label',{},'טלפון',ph)),pv,
+    el('div',{className:'end'},el('button',{onclick(){$('flogo').click()}},'בחירת לוגו'),rmv,el('label',{className:'line'},lt,'רקע בהיר מאחורי הלוגו')),
+    el('div',{className:'end'},el('button',{className:'main',id:'bok',onclick(){P.biz=nm.value.trim();P.phone=ph.value.trim();P.logo=lg;P.logoLight=li;save();dlg.close();then&&then()}},'שמירה'),closeB('ביטול')))}
+
+/* ---------- board ---------- */
+const COL=680,PADX=60,DPR=2;
+const usedParts=()=>P.parts.filter(p=>p.t.trim());
+function boardDlg(){
+  const up=usedParts();if(!up.length)return say('אין טקסט','כתוב טקסט בכותרת או בפסקה, ואז הכן את הלוח.');
+  const cl=el('input',{type:'text',placeholder:'למשל: משפחת כהן'}),mb=el('input',{type:'checkbox',checked:!!bgImg});
+  const rows=P.sel.map(n=>byName.get(n)).filter(Boolean).map(f=>({f,h:P.face[f.name]||near(f,700).style,b:P.face[f.name]||near(f,400).style}));
+  const tb=el('tbody');
+  const fill=()=>{tb.replaceChildren();rows.forEach((r,i)=>{const m=[...new Set(up.flatMap(p=>missing(r.f,p.t)))];
+    const td=el('td',{},el('bdi',{},r.f.name));if(m.length)td.append(' ',el('span',{className:'warn'},'חסרים תווים'));
+    tb.append(el('tr',{},el('td',{},String(i+1)),td,el('td',{},faceSel(r.f,r.h,v=>r.h=v)),el('td',{},faceSel(r.f,r.b,v=>r.b=v)),
+      el('td',{},el('button',{'aria-label':'הזזה למעלה',disabled:!i,onclick(){rows.splice(i-1,0,rows.splice(i,1)[0]);fill()}},'↑'),' ',el('button',{onclick(){rows.splice(i,1);fill()}},'הסרה'))))});go.disabled=!rows.length};
+  const go=el('button',{className:'main',onclick(){make(cl.value.trim(),rows,mb.checked&&bgImg)}},'יצירת הלוח');
+  const msg=el('p',{},'הלקוח יראה רק מספרים, בלי שמות הגופנים. ייכנסו ללוח: '+up.map(pn).join(', ')+'.');
+  const kids=[el('h2',{},'לוח ללקוח'),el('div',{className:'two'},el('label',{},'שם הלקוח או הספר',cl),el('div',{},el('b',{},'הפרטים שלי'),el('br'),[P.biz,P.phone,P.logo?'עם לוגו':'בלי לוגו'].filter(Boolean).join(' · '),' ',el('button',{className:'link',onclick(){bizDlg(boardDlg)}},'שינוי'))),
+    el('div',{className:'scroll'},el('table',{},el('thead',{},el('tr',{},...['מספר','גופן','משקל לכותרות','משקל לפסקה',''].map(t=>el('th',{},t)))),tb)),msg,el('p',{},bgImg?el('label',{className:'line'},mb,'להוסיף תצוגה של הגופנים על העיצוב שנטען'):'כדי שהלקוח יראה את הגופנים על הכריכה שלו: סגור, עבור ל"על העמוד", וטען תמונת רקע.')];
+  if(rows.length>20)kids.push(el('p',{},el('span',{className:'warn'},'סומנו '+rows.length+' גופנים. ללקוח נוח יותר לבחור מתוך 10–20.')));
+  fill();show(...kids,el('div',{className:'end'},go,closeB('ביטול')))}
+function lines(c,t,w){const out=[];for(const para of t.split('\n')){let l='';for(const word of para.split(/ +/)){const n=l?l+' '+word:word;if(l&&c.measureText(n).width>w){out.push({t:l,end:false});l=word}else l=n}out.push({t:l,end:true})}return out}
+// one text part, transparent, lines placed exactly as the page view places them (MP = spare room all around)
+const MP=60;
+function renderT(p,x,col){const c=document.createElement('canvas'),g=c.getContext('2d'),rtl=dir(p.t)==='rtl',set=()=>{g.font=p.size+'px '+x.css+',Arial';g.letterSpacing=p.ls/1000*p.size+'px';g.direction=rtl?'rtl':'ltr'};set();
+  const L=lines(g,p.t.trim(),col),st=p.size*p.lh,W=col+MP*2,H=L.length*st+MP*2,D=1.5;L.forEach(l=>l.w=g.measureText(l.t).width);c.width=W*D;c.height=H*D;g.scale(D,D);set();g.fillStyle=P.fg;const m=g.measureText('א'),A=m.fontBoundingBoxAscent,B=m.fontBoundingBoxDescent;
+  L.forEach((l,i)=>{const j=p.al==='justify',a=j?(rtl?'right':'left'):p.al,n=l.t.split(' ').length-1;g.textAlign=a;g.wordSpacing=j&&!l.end&&n>0?(col-l.w)/n+'px':'0px';g.fillText(l.t,a==='right'?MP+col:a==='left'?MP:MP+col/2,MP+i*st+(st-A-B)/2+A)});return{c,W,H}}
+function render(p,x){ // one text part -> canvas
+  const c=document.createElement('canvas'),g=c.getContext('2d'),W=COL+PADX*2,rtl=dir(p.t)==='rtl';
+  const set=()=>{g.font=p.size+'px '+x.css+',Arial';g.letterSpacing=p.ls/1000*p.size+'px';g.direction=rtl?'rtl':'ltr';g.fontKerning='normal';g.textBaseline='alphabetic'};
+  set();const L=lines(g,p.t.trim(),COL),step=p.size*p.lh;let up=0,dn=0;
+  L.forEach((l,i)=>{const m=g.measureText(l.t||' ');l.w=m.width;up=Math.max(up,m.actualBoundingBoxAscent-i*step);dn=Math.max(dn,m.actualBoundingBoxDescent-(L.length-1-i)*step)});
+  up=Math.max(up,p.size*.75);dn=Math.max(dn,p.size*.22);const H=Math.ceil(up+dn+(L.length-1)*step+20);
+  c.width=W*DPR;c.height=H*DPR;g.scale(DPR,DPR);g.fillStyle=P.bg;g.fillRect(0,0,W,H);set();g.fillStyle=P.fg;
+  L.forEach((l,i)=>{const y=10+up+i*step,just=p.al==='justify';let a=just?(rtl?'right':'left'):p.al;g.textAlign=a;g.wordSpacing='0px';
+    const gaps=l.t.split(' ').length-1;if(just&&!l.end&&gaps>0)g.wordSpacing=(COL-l.w)/gaps+'px';
+    g.fillText(l.t,a==='right'?PADX+COL:a==='left'?PADX:PADX+COL/2,y)});
+  return c}
+async function make(client,rows,bg){
+  const bar=el('p',{role:'status'},'מכין את הדוגמאות…');show(el('h2',{},'יוצר את הלוח'),bar);
+  try{
+    const up=usedParts(),abc='ABCDEFGHJKMNPQRSTUVWXYZ23456789',id=Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>abc[b%abc.length]).join('');
+    const items=[],bad=[];
+    for(const r of rows){bar.textContent='מכין דוגמה '+(items.length+1)+' מתוך '+rows.length;
+      const h=r.f.faces.find(x=>x.style===r.h),b=r.f.faces.find(x=>x.style===r.b);
+      if(!(await load(h))||!(await load(b))){bad.push(r.f.name);continue}
+      const cv={};for(const p of up)cv[p.id]=render(p,p.k==='body'?b:h);
+      const mv={};if(bg)for(const p of up)mv[p.id]=renderT(p,p.k==='body'?b:h,8*P.pw);
+      items.push({n:items.length+1,cv,mv,name:r.f.name,h:r.h,b:r.b});await new Promise(q=>setTimeout(q))}
+    if(!items.length)throw new Error('אף גופן לא נטען');
+    const pack=c=>c.toDataURL('image/webp',.94);
+    
+    const data={id,client,phone:P.phone,biz:P.biz,logo:P.logo,light:P.logo?P.logoLight:false,mock:bg?{src:bg.url,l:(400-4*P.pw+P.px-MP)/8,t:(60+P.py-MP)/(800*bg.h/bg.w)*100,w:(8*P.pw+MP*2)/8}:null,bg:P.bg,parts:up.map(p=>({id:p.id,k:p.k,g:Math.max(0,p.gap-20),mg:(p.gap-MP*2)/(8*P.pw+MP*2)*100})),items:items.map(i=>({n:i.n,m:bg?Object.fromEntries(up.map(p=>[p.id,i.mv[p.id].c.toDataURL('image/webp',.92)])):null,...Object.fromEntries(up.map(p=>[p.id,pack(i.cv[p.id])]))}))};
+    const html=new Blob([TPL.replace('/*DATA*/null',()=>JSON.stringify(data).replace(/</g,'\\u003c'))],{type:'text/html'});
+    bar.textContent='מכין PDF';const pdf=await makePdf(client,id,items,up,bg);
+    P.boards.unshift({id,client,date:new Date().toLocaleDateString('he-IL'),items:items.map(i=>({n:i.n,name:i.name,h:i.h,b:i.b}))});save();
+    const base=safe('לוח גופנים'+(client?' - '+client:''))+' '+id,mb=b=>(b.size/1048576).toFixed(1)+' מ״ב';
+    const k=[el('h2',{},'הלוח מוכן'),el('p',{},'קוד הלוח: '+id+'. רשימת המספרים והשמות נשמרה אצלך, תחת "פענוח בחירת לקוח".')];
+    if(bad.length)k.push(el('p',{},el('span',{className:'warn'},'לא נטענו ולא נכנסו ללוח: '+bad.join(', '))));
+    if(saveErr)k.push(el('p',{},el('span',{className:'warn'},'הדפדפן לא הצליח לשמור את הרשימה. שמור גיבוי לקובץ עכשיו.')));
+    show(...k,el('div',{className:'end'},el('button',{className:'main',id:'dlh',onclick(){dl(html,base+'.html')}},'שמירת הדף ללקוח ('+mb(html)+')'),el('button',{className:'main',id:'dlp',onclick(){dl(pdf,base+'.pdf')}},'שמירת PDF ('+mb(pdf)+')'),el('button',{onclick(){window.open(URL.createObjectURL(html))}},'תצוגה מקדימה'),closeB()));
+  }catch(e){say('הלוח לא נוצר','אירעה תקלה: '+e.message)}}
+const img=s=>new Promise((r,j)=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>j(new Error('הלוגו לא נטען'));m.src=s});
+
+
+/* ---------- PDF: every page is one JPEG ---------- */
+async function makePdf(client,id,items,up,bg){
+  const W=1654,H=2339,M=110,HEAD=230,FOOT=90,lg=P.logo?await img(P.logo):null,Lt=!!lg&&P.logoLight,pages=[];let c,g,y;
+  const T=(t,x,yy,s,col,al='right',b='')=>{g.font=b+' '+s+'px "Segoe UI",Arial';g.fillStyle=col;g.textAlign=al;g.direction='rtl';g.fillText(t,x,yy)};
+  const page=()=>{c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=Lt?'#fff':'#121215';g.fillRect(0,0,W,HEAD);if(Lt){g.fillStyle='#1e1e1e';g.fillRect(M,HEAD-3,W-M*2,3)}
+    if(lg){const k=Math.min(180/lg.height,420/lg.width);g.drawImage(lg,M,25+(180-lg.height*k)/2,lg.width*k,lg.height*k)}else if(P.biz)T(P.biz,M,125,40,'#f4f1ea','left','bold');T('בחירת גופן'+(client?' – '+client:''),W-M,105,54,Lt?'#1e1e1e':'#f4f1ea','right','bold');
+    T('בחרו מספר אחד לכל הטקסט, או מספר לכותרת ומספר לפסקה, ושלחו לנו.',W-M,165,30,Lt?'#55555c':'#c9c5be');pages.push(c);y=HEAD+45};
+  page();const max=H-FOOT-HEAD-60;
+  for(const i of items){const cw=W-M*2-150,k0=cw/(COL+PADX*2)/DPR,sp=j=>j<up.length-1?Math.max(0,up[j].gap-20)*DPR:0,h0=up.reduce((s,p,j)=>s+(i.cv[p.id].height+sp(j))*k0,0),k=k0*Math.min(1,(max-40)/h0),h=h0*k/k0+40;
+    if(y+h>H-FOOT)page();
+    g.fillStyle=P.bg;g.fillRect(M,y,cw,h);let yy=y+20;up.forEach((p,j)=>{const q=i.cv[p.id],w=q.width*k;g.drawImage(q,M+(cw-w)/2,yy,w,q.height*k);yy+=(q.height+sp(j))*k});
+    g.fillStyle='#f7931e';g.beginPath();g.roundRect(W-M-110,y+18,110,92,16);g.fill();T(String(i.n),W-M-55,y+83,56,'#1e1e1e','center','bold');
+    y+=h+16;g.fillStyle='#d3d3d9';g.fillRect(M,y,W-M*2,2);y+=20}
+  if(bg){const bi=await img(bg.url),gap=40,cw=(W-M*2-gap)/2,ch=cw*bg.h/bg.w,k1=Math.min(1,897/ch),w=cw*k1,h=ch*k1;let col=0;page();
+    for(const i of items){if(col===2){col=0;y+=h+90}if(y+h+70>H-FOOT){page();col=0}
+      const x0=W-M-col*(cw+gap)-(cw-w)/2-w,k=w/800;g.fillStyle='#f7931e';g.beginPath();g.roundRect(x0+w-76,y,76,58,12);g.fill();T(String(i.n),x0+w-38,y+43,40,'#1e1e1e','center','bold');
+      g.save();g.beginPath();g.rect(x0,y+66,w,h);g.clip();g.drawImage(bi,x0,y+66,w,h);let yy=60+P.py;for(const p of up){const q=i.mv[p.id];g.drawImage(q.c,x0+(400-4*P.pw+P.px-MP)*k,y+66+(yy-MP)*k,q.W*k,q.H*k);yy+=q.H-MP*2+p.gap}g.restore();g.strokeStyle='#d3d3d9';g.lineWidth=2;g.strokeRect(x0,y+66,w,h);col++}}
+  pages.forEach((p,n)=>{g=p.getContext('2d');T('קוד לוח: '+id,W-M,H-38,26,'#55555c');T('עמוד '+(n+1)+' מתוך '+pages.length,W/2,H-38,26,'#55555c','center');
+    if(P.phone){g.font='bold 30px "Segoe UI",Arial';g.direction='ltr';g.textAlign='left';g.fillStyle='#1e1e1e';g.fillText(P.phone,M,H-38)}});
+  const out=[],off=[],enc=new TextEncoder();let pos=0;const w=d=>{const b=typeof d==='string'?enc.encode(d):d;out.push(b);pos+=b.length},obj=(n,s)=>{off[n]=pos;w(n+' 0 obj\n'+s)};
+  w('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');obj(2,'<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>3+i*3+' 0 R').join(' ')+']>>\nendobj\n');
+  for(let i=0;i<pages.length;i++){const n=3+i*3,j=new Uint8Array(await(await new Promise(r=>pages[i].toBlob(r,'image/jpeg',.92))).arrayBuffer()),s='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R>>\nendobj\n');
+    obj(n+1,'<</Length '+s.length+'>>stream\n'+s+'\nendstream\nendobj\n');
+    obj(n+2,'<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+j.length+'>>stream\n');w(j);w('\nendstream\nendobj\n')}
+  const x=pos,n=off.length;w('xref\n0 '+n+'\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer<</Size '+n+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');
+  return new Blob(out,{type:'application/pdf'})}
+
+/* ---------- decode a client's answer ---------- */
+function decDlg(){
+  if(!P.boards.length)return say('עוד אין לוחות','אחרי שתכין לוח ללקוח, אפשר יהיה להדביק כאן את התשובה שלו ולראות את שמות הגופנים.');
+  const ta=el('textarea',{rows:5,placeholder:'הדבק כאן את ההודעה מהלקוח'}),res=el('div',{className:'res',hidden:true}),s=el('select'),tb=el('tbody');
+  for(const b of P.boards)s.append(el('option',{value:b.id},(b.client||'ללא שם')+' · '+b.date+' · '+b.id));
+  const nm=(b,n,k)=>{const i=b.items.find(x=>x.n===+n);if(!i)return n+' (אין מספר כזה בלוח)';const w=k==='h'?i.h:k==='b'?i.b:i.h===i.b?i.h:i.h+' / '+i.b;return n+' = \u2068'+i.name+' ('+w+')\u2069'};
+  const tbl=()=>{const b=P.boards.find(x=>x.id===s.value);tb.replaceChildren(...b.items.map(i=>el('tr',{},el('td',{},String(i.n)),el('td',{},el('bdi',{},i.name)),el('td',{},i.h),el('td',{},i.b))))};
+  const go=()=>{const t=ta.value;res.hidden=!t.trim();const f=P.boards.find(b=>new RegExp('(^|[^A-Z0-9])'+b.id+'([^A-Z0-9]|$)').test(t));if(f)s.value=f.id;tbl();const b=P.boards.find(x=>x.id===s.value);let note=false;
+    res.textContent=(f?'':'לא נמצא קוד לוח מוכר, ולכן הפענוח לפי הלוח שנבחר למטה.\n')+t.split('\n').map(l=>{if(/^\s*הערה:/.test(l))note=true;if(note||l.includes('קוד לוח')||/^בחירת גופן/.test(l))return l;const k=/לכותרת/.test(l)?'h':/לטקסט/.test(l)?'b':'';return l.replace(/\d+/g,n=>nm(b,n,k))}).join('\n')};
+  ta.oninput=go;s.onchange=()=>{tbl();const t=ta.value;if(t.trim())go()};tbl();
+  show(el('h2',{},'פענוח בחירת לקוח'),el('label',{className:'fl'},'התשובה של הלקוח',ta),res,el('p',{},el('label',{className:'fl'},'הלוחות שהכנת',s)),el('div',{className:'scroll'},el('table',{},el('thead',{},el('tr',{},...['מספר','גופן','משקל לכותרות','משקל לפסקה'].map(t=>el('th',{},t)))),tb)),el('div',{className:'end'},closeB()))}
+
+/* ---------- events ---------- */
+$('go').onclick=start;$('pick0').onclick=$('pick').onclick=()=>$('ff').click();
+$('ff').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+const onseg=(id,fn)=>$(id).onclick=e=>{const v=e.target.dataset.v;if(v)fn(v)};
+onseg('parts',v=>{P.cur=v;upd()});onseg('al',v=>{cur().al=v;upd()});onseg('vw',v=>{P.view=v;save();sync();draw()});
+onseg('pre',v=>{const p=cur();p.t=v==='sample'?smp(p.d,P.lang):(P.lang==='en'?PRE_EN:PRE)[v];upd()});
+onseg('lang',v=>{if(v===P.lang)return;P.lang=v;[P.parts,P.other]=[P.other,P.parts];P.cur=P.parts[0].id;gone=null;save();sync();draw()});
+const addPart=d=>{const p=mk(d,P.lang),i=P.parts.indexOf(cur());P.parts.splice(i+1,0,p);P.cur=p.id;upd()};
+$('ah').onclick=()=>addPart(P.parts.some(p=>p.d==='title')?'sub':'title');$('ab').onclick=()=>addPart(P.parts.some(p=>p.d==='body')?'note':'body');
+const mv=d=>{const i=P.parts.indexOf(cur());P.parts.splice(i+d,0,P.parts.splice(i,1)[0]);upd()};$('up').onclick=()=>mv(-1);$('dn').onclick=()=>mv(1);
+$('rm').onclick=()=>{const i=P.parts.indexOf(cur());gone={i,p:P.parts.splice(i,1)[0]};P.cur=P.parts[Math.max(0,i-1)].id;upd()};
+$('un').onclick=()=>{P.parts.splice(gone.i,0,gone.p);P.cur=gone.p.id;gone=null;upd()};
+document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('.rs');if(!b)return;const k=b.dataset.r;if(k==='col'){P.fg='#000000';P.bg='#ffffff'}else cur()[k]=def(cur())[k];upd()});
+$('ffam').onchange=async e=>{const f=e.target.files[0];e.target.value='';let d;try{d=JSON.parse(await f.text());if(!d.fams||!/^sofpasuk/.test(d.app))throw 0}catch(x){return say('הקובץ לא נטען','זה לא קובץ משפחות של לוח הגופנים.')}
+  let miss=0;for(const k in d.fams){P.fams[k]=[...new Set([...(P.fams[k]||[]),...d.fams[k]])];miss+=d.fams[k].filter(n=>!byName.has(n)).length}save();fams();draw();say('המשפחות נטענו','נטענו '+Object.keys(d.fams).length+' משפחות.'+(miss?' מספר הגופנים שלא מותקנים במחשב הזה, ולכן לא יוצגו: '+miss+'.':''))};
+$('fbg').onchange=async e=>{const f=e.target.files[0];e.target.value='';try{const r=await shrink(f,1600,'image/jpeg');bgImg={url:r.url,w:r.w,h:r.h};pageUpd()}catch(x){say('התמונה לא נטענה','אפשר לבחור קובץ JPG או PNG.')}};
+$('help').onclick=()=>show(el('h2',{},'איך זה עובד?'),...['כותבים טקסט בצד ימין ורואים אותו בכל הגופנים שמותקנים במחשב הזה. הגופנים והטקסטים לא נשלחים לשום מקום.','הכוכב מסמן מועדפים. "+ משפחה חדשה" מקבצת גופנים דומים תחת שם אחד, ו"+ למשפחה" ליד כל גופן מוסיף אותו למשפחה.','"על העמוד" מציג כותרות ופסקאות יחד, עם גופן אחר לכל אחת. חצים במקלדת מחליפים גופן, וגרירה מזיזה את הטקסט.','"הצעת משפחות" מקבצת לבד גופנים עם שמות דומים, ו"השוואה" מציגה עד 4 גופנים זה לצד זה.','כדי שהלקוח יראה את הגופנים על הכריכה שלו, טוענים תמונת רקע ב"על העמוד" לפני הכנת הלוח. לוגו וטלפון מגדירים ב"הפרטים שלי ללוח".','החץ המעוגל ליד כל הגדרה מחזיר אותה לברירת המחדל.','כדי לתת ללקוח לבחור: מסמנים גופנים בריבוע ולוחצים "הכנת לוח ללקוח". את התשובה שלו מדביקים ב"פענוח בחירת לקוח".'].map(t=>el('p',{},t)),el('div',{className:'end'},closeB()));
+$('txt').oninput=()=>{cur().t=$('txt').value;upd()};
+for(const k of KS)for(const i of[k,k+'N'])$(i).oninput=e=>{const v=parseFloat(e.target.value),r=$(k);if(v>=+r.min&&v<=+r.max){cur()[k]=v;upd()}};
+for(const k of KS)$(k+'N').onblur=()=>$(k+'N').value=cur()[k];
+$('fg').oninput=()=>{P.fg=$('fg').value;upd()};$('bg').oninput=()=>{P.bg=$('bg').value;upd()};
+let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(draw,150)};$('marks').onchange=()=>{P.marks=$('marks').value;save();draw()};$('heb').onchange=()=>{P.heb=$('heb').checked;save();draw()};
+$('tall').onclick=()=>{const fn=()=>{P.sel=[...new Set([...P.sel,...shown.map(f=>f.name)])];save();sync();draw()};shown.length>40?ask('לסמן '+shown.length+' גופנים?','ללקוח נוח יותר לבחור מתוך 10–20.','סימון כולם',fn):fn()};
+$('tclr').onclick=()=>{P.sel=[];save();sync();draw()};
+$('tfam').onclick=()=>famDlg(null,P.sel);
+$('tbrd').onclick=boardDlg;$('biz').onclick=()=>bizDlg();
+let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true});$('inst').onclick=async()=>{if(inst){inst.prompt();await inst.userChoice;inst=null;$('inst').hidden=true}};
+if(/^http/.test(location.protocol)){document.head.append(el('link',{rel:'manifest',href:'manifest.webmanifest'}));if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}$('dec').onclick=decDlg;
+$('exp').onclick=()=>dl(new Blob([JSON.stringify({app:'sofpasuk-fonts',...P})],{type:'application/json'}),'גיבוי לוח גופנים.json');
+$('imp').onclick=()=>$('fi').click();
+$('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';let d;try{d=JSON.parse(await f.text());if(d.app!=='sofpasuk-fonts')throw 0}catch(x){return say('הקובץ לא נטען','זה לא קובץ גיבוי של לוח הגופנים.')}
+  ask('לשחזר מהגיבוי?','המועדפים, המשפחות, הטקסטים והלוחות שיש עכשיו יוחלפו באלה שבגיבוי.','שחזור',()=>{delete d.app;P={...defaults(),...migrate(d)};P.sel=P.sel.filter(n=>byName.has(n));famSel='all';save();sync();draw()})};
+document.addEventListener('keydown',e=>{if(P.view!=='page'||$('app').hidden||dlg.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d||!shown.length)return;e.preventDefault();step(d)});
+(async()=>{try{const s=await navigator.permissions.query({name:'local-fonts'});console.info('perm',s.state);if(s.state==='granted')start(true)}catch(e){}})();
+</script>
+</body>
+</html>
